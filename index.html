@@ -73,8 +73,10 @@ img{display:block}
 <style>
 main{max-width:1100px;margin:0 auto;padding:24px 18px 10px;min-height:50vh}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:c}
-.steps li{counter-increment:c;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:17px}
+.steps li{counter-increment:c;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:17px}
 .steps li::before{content:counter(c);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#120c03;font:800 19px "Source Sans 3"}
+.sic{display:flex;gap:8px}.sicx{position:relative}.sicx .ph{width:46px;height:46px;border-radius:10px}.sicx .kb{position:absolute;right:-6px;bottom:-6px;background:#120c03;margin:0}
+@media(max-width:600px){.steps li{grid-template-columns:44px minmax(0,1fr)}.sic{grid-column:2}}
 .lead{font-size:17px;max-width:70ch;margin:0 0 18px}
 .sub{font:700 15px Cinzel,serif;color:var(--gold);margin:26px 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -94,15 +96,15 @@ main{max-width:1100px;margin:0 auto;padding:24px 18px 10px;min-height:50vh}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
 details summary{cursor:pointer;font-weight:700;color:var(--gold2)}
 details p{margin:10px 0 0;font-size:15px;color:#d3cdc0}
-.help{max-width:1100px;margin:18px auto 0;padding:0 18px}.help .in{background:#171b21;border:1px solid var(--gold);border-radius:14px;padding:16px 20px}.help h2{font-size:18px;color:var(--gold2);margin-bottom:10px}.help dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}.help dt{font-weight:700;color:var(--gold2)}.help dd{margin:0}@media(max-width:600px){.help dl{grid-template-columns:1fr}.help dd{margin-bottom:6px}}
+.help{max-width:1100px;margin:30px auto 0;padding:0 18px}.help .in{background:#171b21;border:1px solid var(--gold);border-radius:14px;padding:16px 20px}.help h2{font-size:18px;color:var(--gold2);margin-bottom:10px}.help dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}.help dt{font-weight:700;color:var(--gold2)}.help dd{margin:0}@media(max-width:600px){.help dl{grid-template-columns:1fr}.help dd{margin-bottom:6px}}
 .note{font-size:13.5px;color:var(--mute);margin:0 0 14px}
 .legend{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--jade);vertical-align:-1px;margin:0 4px 0 2px}
 footer{max-width:1100px;margin:30px auto;padding:0 18px;color:var(--mute);font-size:13px;line-height:1.5}
 footer a{color:var(--gold2)}
 @media(max-width:600px){.row{grid-template-columns:44px minmax(0,1fr)}.row .meta{grid-column:2;text-align:left}.row .ph{width:44px;height:44px}}
 </style>
-<div id="helpbox"></div>
 <main id="main"></main>
+<div id="helpbox"></div>
 <footer id="foot"></footer>
 
 <script src="data.js"></script>
@@ -128,7 +130,7 @@ const T={de:{heroes:'Helden',combo:'Combo',build:'Build',tal:'Talente',asc:'Asce
 const t=k=>T[L][k];
 const f=(h,k)=>L==='en'&&h[k+'_en']!=null?h[k+'_en']:h[k];
 const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
-const ph=(src,alt,cls='')=>`<span class="ph ${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<span>${esc(ini(alt))}</span>`}</span>`;
+const ph=(src,alt,cls='')=>`<span class="ph ${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}">`:`<span>${esc(ini(alt))}</span>`}</span>`;
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=document.createElement('span');s.textContent=ini(e.target.alt||'?');e.target.replaceWith(s)}},true);
 let cur=H[0],view='combo',sel=null,showHelp=true;
 try{showHelp=localStorage.getItem('gp-help')!=='0'}catch(e){}
@@ -143,7 +145,8 @@ function band(){const h=cur;
   <div class="sk"><div class="skc">${ph(h.si&&h.si[0],h.primary)}<span><span class="kb">E</span>${esc(h.primary)}</span></div><div class="skc">${ph(h.si&&h.si[1],h.secondary)}<span><span class="kb">Q</span>${esc(h.secondary)}</span></div></div>
  </div><nav class="tabs" role="tablist">${['combo','build','tal','asc','bl'].map(v=>`<button class="tab" role="tab" data-v="${v}" aria-selected="${v===view}">${t(v)}</button>`).join('')}</nav>`}
 const ascIcon=n=>{const a=cur.asc.find(x=>x[0]===n);return a?a[a.length-1]:''};
-function vCombo(){return `<p class="lead">${t('comboLead')}</p><ol class="steps">${f(cur,'combo').map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`}
+function stepIcons(s){const h=cur,o=[];if(s.includes(h.primary))o.push([h.si&&h.si[0],h.primary,'E']);if(s.includes(h.secondary))o.push([h.si&&h.si[1],h.secondary,'Q']);h.asc.forEach(a=>{if(a[0]&&s.includes(a[0]))o.push([a[a.length-1],a[0],''])});return o}
+function vCombo(){return `<p class="lead">${t('comboLead')}</p><ol class="steps">${f(cur,'combo').map((s,i)=>{const ic=stepIcons(f(cur,'combo')===cur.combo_en?cur.combo[i]:s).concat(stepIcons(s)).filter((x,j,a)=>a.findIndex(y=>y[1]===x[1])===j);return `<li><span class="st">${esc(s)}</span>${ic.length?`<span class="sic">${ic.map(x=>`<span class="sicx">${ph(x[0],x[1])}${x[2]?`<span class="kb">${x[2]}</span>`:''}</span>`).join('')}</span>`:''}</li>`}).join('')}</ol>`}
 function vBuild(){const h=cur;return `<p class="sub">${t('buildLead')}</p><p class="lead">${esc(f(h,'b1'))}</p>`+(h.key.length?`<p class="sub">${t('keyAsc')}</p><div class="tiles">${h.key.map(n=>`<div class="tile core">${ph(ascIcon(n),n)}<b>${esc(n)}</b></div>`).join('')}</div>`:'')+(h.builds.length>1?`<p class="sub">${t('more')}</p>`+h.builds.slice(1).map(b=>`<details><summary>${esc(b.name)}</summary>${b.key.length?`<div class="tiles" style="margin-top:10px">${b.key.map(n=>`<div class="tile">${ph(ascIcon(n),n)}<b>${esc(n)}</b></div>`).join('')}</div>`:''}<p>${esc(b.text)}</p></details>`).join(''):'')}
 function vTal(){const h=cur;return `<p class="note">${t('talLead')}</p><div class="list">${h.tal.map(r=>{const en=r.length>5?r[5]:null,img=r[4];return `<div class="row">${ph(img,r[0])}<div><b>${esc(r[0])}</b><p>${esc(L==='en'&&en?en:r[1])}</p></div><div class="meta">${r[2]&&r[2]!=='-'?t('lvl')+' '+esc(r[2])+'<br>':''}${r[3]?t('cost')+' '+esc(r[3]):''}</div></div>`}).join('')}</div>`}
 function vAsc(){const h=cur;if(!h.asc.length)return `<p class="lead">${t('none')}</p>`;const k=new Set(h.key);const gs=[...new Set(h.asc.map(a=>a[2]))];
