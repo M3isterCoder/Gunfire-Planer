@@ -7,145 +7,165 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0f12;--bg2:#161a20;--card:#14181e;--line:#2a313b;--ink:#ece6d9;--mute:#9aa3ad;--gold:#e2b552;--gold2:#f3d58c;--jade:#5fd0b0;--red:#e0664f}
+:root{--bg:#0c0e11;--bg2:#151920;--card:#13171d;--line:#262d36;--ink:#ece6d9;--mute:#97a0aa;--gold:#e2b552;--gold2:#f3d58c;--jade:#5fd0b0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{font-family:Cinzel,serif;margin:0;line-height:1.1}
+img{display:block}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#191d24,#111418);position:sticky;top:0;z-index:5}
-.logo{font:700 20px Cinzel,serif;color:var(--gold)}.logo small{display:block;font:600 12px "Source Sans 3";color:var(--mute)}
-.cur{display:flex;align-items:center;gap:10px;margin-right:auto}
-.cur b{font:700 18px Cinzel,serif;color:var(--gold2)}.cur small{display:block;color:var(--mute);font-size:13px}
-.pbtn{min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--gold);background:var(--bg2);font-weight:700}
-.badge{display:grid;place-items:center;border-radius:12px;font:700 15px Cinzel,serif;color:#120c03;flex:none}
-.tiers{display:flex;gap:10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);background:#12151a;overflow:hidden;flex-wrap:wrap}
-.tiers .pl{font:700 13px Cinzel,serif;color:var(--gold)}
-.tchip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:3px 10px 3px 3px;font-size:13.5px;font-weight:600}
-.tchip.on{border-color:var(--gold)}
-.tchip .badge{width:26px;height:26px;border-radius:8px;font-size:11px}
-.tl{font:700 12px Cinzel,serif;padding:2px 7px;border-radius:6px;background:#2b2f36}
-.tl.S{background:#e2b552;color:#120c03}.tl.A{background:#5fd0b0;color:#06201a}.tl.B{background:#7d93ad;color:#0b1320}.tl.C{background:#4a525c}
-.why{margin-left:auto;font-size:12.5px;color:var(--mute)}
-.tabs{display:flex;gap:4px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{border:0;background:none;padding:14px 14px;color:var(--mute);font-weight:700;border-bottom:2px solid transparent;white-space:nowrap}
-.tab[aria-selected=true]{color:var(--gold2);border-color:var(--gold)}
-main{max-width:1240px;margin:0 auto;padding:22px 16px 10px}
-.view{display:none}.view.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
-.lab{font:700 14px Cinzel,serif;color:var(--gold);margin-bottom:10px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
-.hero{display:flex;gap:18px;align-items:center;margin-bottom:18px}
-.hero .badge{width:84px;height:84px;font-size:28px;border-radius:20px}
-.hero h1{font-size:40px;color:var(--gold2)}
-.hero p{margin:6px 0 0;max-width:70ch}
-.stats{display:flex;flex-wrap:wrap;gap:10px}
-.stat{background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font:700 18px Cinzel,serif;color:var(--gold2)}.stat small{color:var(--mute)}
-.skill{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.skill:last-child{border:0}
-.key{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--gold);font:700 16px Cinzel,serif;color:var(--gold2)}
-ol.combo{counter-reset:c;list-style:none;margin:0;padding:0}
-ol.combo li{counter-increment:c;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-bottom:1px dashed var(--line)}
-ol.combo li:last-child{border:0}
-ol.combo li::before{content:counter(c);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#120c03;font-weight:800}
-ul.play{margin:0;padding-left:20px}ul.play li{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:1px solid var(--jade);color:var(--jade);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--gold);font:700 13px Cinzel,serif}
-td b{color:var(--gold2)}
-.core td:first-child b::after{content:"Kern";margin-left:8px;font:700 11px "Source Sans 3";background:var(--jade);color:#06201a;padding:1px 6px;border-radius:6px}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--card)}
-details summary{cursor:pointer;font-weight:700;color:var(--gold2)}
-details p{margin:10px 0 0;color:#d7d1c4;font-size:15px}
-.note{font-size:13px;color:var(--mute)}
-.menu{display:none;position:absolute;right:18px;top:64px;width:min(720px,94vw);max-height:75vh;overflow:auto;background:#12161b;border:1px solid var(--gold);border-radius:14px;padding:10px;z-index:10;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.menu.on{display:grid}
-.mi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:6px}
-.mi:hover,.mi.on{border-color:var(--gold);background:#1a1f26}
-.mi .badge{width:44px;height:44px}.mi b{display:block}.mi small{color:var(--mute);font-size:12.5px}
-footer{max-width:1240px;margin:20px auto 30px;padding:0 16px;color:var(--mute);font-size:13px;line-height:1.5}
-footer a{color:var(--gold2)}
-.scroll{overflow-x:auto}
-@media(max-width:820px){.grid2{grid-template-columns:1fr}.hero h1{font-size:30px}.why{display:none}.logo small{display:none}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(12,14,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:700 19px Cinzel,serif;color:var(--gold);margin-right:auto}
+.btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:700}
+.btn.gold{border-color:var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.tile:focus-visible,.pk:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ph{background:#0f1217;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{font:700 18px Cinzel,serif;color:var(--gold2)}
 </style>
 <header class="top">
-  <div class="logo">Gunfire Planer<small id="ver"></small></div>
-  <div class="cur" id="cur"></div>
-  <button class="pbtn" id="pick" aria-expanded="false">Helden ▾</button>
-  <div class="menu" id="menu" role="menu"></div>
+  <div class="logo">Gunfire Planer</div>
+  <button class="btn gold" id="pick" aria-expanded="false" data-t="heroes">Helden</button>
+  <button class="btn" id="help" aria-expanded="false">?</button>
+  <button class="btn" id="lang">EN</button>
 </header>
-<div class="tiers" id="tiers"></div>
-<nav class="tabs" id="tabs">
-  <button class="tab" data-v="over">Übersicht &amp; Combo</button>
-  <button class="tab" data-v="tal">Talente (dauerhaft)</button>
-  <button class="tab" data-v="builds">Builds</button>
-  <button class="tab" data-v="asc">Alle Ascensions</button>
-  <button class="tab" data-v="bl">Spiritual Blessings</button>
-</nav>
-<main>
-  <section class="view" id="v-over"></section>
-  <section class="view" id="v-tal"></section>
-  <section class="view" id="v-builds"></section>
-  <section class="view" id="v-asc"></section>
-  <section class="view" id="v-bl"></section>
-</main>
-<footer>Gunfire Planer von Dean. Inoffizielles Fanprojekt, nicht verbunden mit Gunfire Reborn Studio oder Duoyi Games. Talente, Ascensions, Spiritual Blessings und Build-Texte stammen aus dem <a href="https://gunfirereborn.fandom.com/wiki/Gunfire_Reborn_Wiki">Gunfire Reborn Wiki (Fandom)</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Lang Yao und Loong nach den offiziellen Patch Notes vom 8.12.2026, Tier-Liste nach grindnstrat.com (Season 9). Daten veraltet? Schreib Dean, dann wird aktualisiert.</footer>
+
+<style>
+.picker{display:none;position:fixed;inset:62px 0 0 0;z-index:15;background:rgba(8,10,13,.96);overflow:auto;padding:22px 18px}
+.picker.on{display:block}
+.pin{max-width:1100px;margin:0 auto}
+.tr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.tr .tl{width:48px;height:48px;font-size:22px}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.pk.on,.pk:hover{border-color:var(--gold)}
+.pk .ph{width:100%;aspect-ratio:1;margin-bottom:8px}
+.pk b{display:block;font-size:15px}.pk small{color:var(--mute);font-size:12.5px}
+.tl{display:inline-grid;place-items:center;font:700 13px Cinzel,serif;border-radius:8px;width:26px;height:26px;background:#3a414b;color:#ece6d9}
+.tl.S{background:#e2b552;color:#120c03}.tl.A{background:#5fd0b0;color:#06201a}.tl.B{background:#7d93ad;color:#0b1320}
+</style>
+<div class="picker" id="picker"><div class="pin" id="pin"></div></div>
+
+<style>
+.band{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 20% 0%,#2a2214 0%,transparent 60%),var(--bg)}
+.bin{max-width:1100px;margin:0 auto;padding:26px 18px 0;display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:end}
+.band .ph.big{width:160px;height:160px;border-radius:22px;border-color:#3a3220}
+.band h1{font-size:44px;color:var(--gold2)}
+.band .pitch{margin:8px 0 12px;max-width:62ch;color:#d9d3c6}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13.5px;color:var(--mute)}
+.sk{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.skc{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px}
+.skc .ph{width:42px;height:42px;border-radius:9px}
+.kb{font:700 12px "Source Sans 3";border:1px solid var(--gold);color:var(--gold2);border-radius:6px;padding:0 6px;margin-right:4px}
+.tabs{display:flex;gap:2px;overflow-x:auto;grid-column:1/-1}
+.tab{border:0;background:none;padding:12px 16px;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--gold2);border-color:var(--gold)}
+@media(max-width:700px){.bin{grid-template-columns:90px minmax(0,1fr);gap:14px}.band .ph.big{width:90px;height:90px}.band h1{font-size:30px}.sk{grid-column:1/-1}}
+</style>
+<section class="band"><div class="bin" id="band"></div></section>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:24px 18px 10px;min-height:50vh}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:c}
+.steps li{counter-increment:c;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:17px}
+.steps li::before{content:counter(c);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#120c03;font:800 19px "Source Sans 3"}
+.lead{font-size:17px;max-width:70ch;margin:0 0 18px}
+.sub{font:700 15px Cinzel,serif;color:var(--gold);margin:26px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.tile .ph{width:44px;height:44px;border-radius:9px}
+.tile b{font-size:14.5px;line-height:1.2}
+.tile.core{border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade)}
+.tile.on{border-color:var(--gold2);background:#1d1a12}
+.detail{position:sticky;bottom:12px;margin-top:14px;background:#1a1e25;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;display:none}
+.detail.on{display:block}
+.detail b{color:var(--gold2);font-size:17px}.detail p{margin:6px 0 0}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.row .ph{width:52px;height:52px;border-radius:10px}
+.row b{display:block;color:var(--gold2)}.row p{margin:2px 0 0;font-size:15px;color:#d3cdc0}
+.row .meta{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+details p{margin:10px 0 0;font-size:15px;color:#d3cdc0}
+.help{max-width:1100px;margin:18px auto 0;padding:0 18px}.help .in{background:#171b21;border:1px solid var(--gold);border-radius:14px;padding:16px 20px}.help h2{font-size:18px;color:var(--gold2);margin-bottom:10px}.help dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}.help dt{font-weight:700;color:var(--gold2)}.help dd{margin:0}@media(max-width:600px){.help dl{grid-template-columns:1fr}.help dd{margin-bottom:6px}}
+.note{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+.legend{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--jade);vertical-align:-1px;margin:0 4px 0 2px}
+footer{max-width:1100px;margin:30px auto;padding:0 18px;color:var(--mute);font-size:13px;line-height:1.5}
+footer a{color:var(--gold2)}
+@media(max-width:600px){.row{grid-template-columns:44px minmax(0,1fr)}.row .meta{grid-column:2;text-align:left}.row .ph{width:44px;height:44px}}
+</style>
+<div id="helpbox"></div>
+<main id="main"></main>
+<footer id="foot"></footer>
+
 <script src="data.js"></script>
 <script>
 {
 const D=window.GR,H=D.heroes;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL={'Grundspiel':'#e2b552','Visitors of Spirit Realm':'#e0664f','Artisan and Magician':'#b48cf0','Realm of Frost and Inkwash':'#7cc7f0','Echoes from Primal Grove':'#8fd36b','Lunar Melody':'#f08cc8'};
+let L='de';try{L=localStorage.getItem('gp-lang')||'de'}catch(e){}
+const T={de:{heroes:'Helden',combo:'Combo',build:'Build',tal:'Talente',asc:'Ascensions',bl:'Blessings',tier:'Tier',
+ comboLead:'Mach diese Schritte nacheinander, dann spielst du den Helden richtig stark:',buildLead:'Empfohlener Build',keyAsc:'Wenn eine davon beim Level-up angeboten wird: nimm sie',more:'Weitere Builds aus dem Wiki (englisch)',
+ talLead:'Talente sind dauerhafte Verbesserungen. Du kaufst sie im Hauptmenü mit Soul Essence und behältst sie für immer. Kauf sie von oben nach unten.',lvl:'Level',cost:'Kosten',
+ ascLead:'Bei jedem Level-up im Spiel darfst du eine von drei Ascensions wählen. Grün umrandet = gute Wahl für den empfohlenen Build. Tippe eine an, um zu sehen, was sie macht (Text aus dem Wiki, englisch).',core:'wichtig für den Build',branch:'Zweig',
+ blLead:'Blessings sind besondere Verstärkungen nur für diesen Helden. Du bekommst sie erst auf den höheren Schwierigkeitsstufen (Reincarnation).',none:'Dazu gibt es im Wiki noch nichts. Kommt beim nächsten Update.',
+ foot:'Gunfire Planer von Dean. Inoffizielles Fanprojekt, nicht verbunden mit Gunfire Reborn Studio oder Duoyi Games. Bilder sowie Talente, Ascensions, Blessings und Build-Texte aus dem <a href="https://gunfirereborn.fandom.com/wiki/Gunfire_Reborn_Wiki">Gunfire Reborn Wiki</a> (Texte unter <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). Lang Yao und Loong nach den offiziellen Patch Notes vom 8.12.2026, Tier-Liste nach grindnstrat.com (Season 9). Stand '+D.date+'. Daten veraltet? Schreib Dean, dann wird aktualisiert.',
+ stats:{Leben:'Leben',Schild:'Schild',Rüstung:'Rüstung',Tempo:'Tempo'},base:'Grundspiel',helpT:'Kurz erklärt',help:[['Held','Die Figur, die du spielst. Jeder Held hat zwei Fähigkeiten: E (Hauptfähigkeit) und Q (zweite Fähigkeit).'],['Tier','Wie stark der Held gerade ist: S = sehr stark, A = stark, B = okay, C = schwächer.'],['Combo','Die Reihenfolge, in der du die Fähigkeiten und Waffen benutzt.'],['Build','Ein Plan, worauf du deinen Helden im Spiel ausrichtest, z. B. auf eine bestimmte Fähigkeit.'],['Ascension','Verbesserungen, die du im Spiel bei jedem Level-up auswählst. Sie gelten nur für diesen Durchgang.'],['Talent','Dauerhafte Verbesserungen aus dem Hauptmenü. Kosten Soul Essence.'],['Blessing','Besondere Helden-Verstärkungen auf den höheren Schwierigkeitsstufen.'],['Scroll','Gegenstände im Spiel, die zusätzliche Effekte geben. Viele Builds brauchen bestimmte Scrolls.'],['DLC','Zusatzinhalt, den man extra kauft. Manche Helden gibt es nur damit.']]},
+ en:{heroes:'Heroes',combo:'Combo',build:'Build',tal:'Talents',asc:'Ascensions',bl:'Blessings',tier:'Tier',
+ comboLead:'Do these steps one after another and you will play this hero really well:',buildLead:'Recommended build',keyAsc:'If one of these is offered on level-up: take it',more:'More builds from the wiki',
+ talLead:'Talents are permanent upgrades. You buy them in the main menu with Soul Essence and keep them forever. Buy them from top to bottom.',lvl:'Level',cost:'Cost',
+ ascLead:'On every level-up in the game you pick one of three ascensions. Green border = good pick for the recommended build. Tap one to see what it does (text from the wiki).',core:'key for the build',branch:'Branch',
+ blLead:'Blessings are special upgrades only for this hero. You get them on the higher difficulty levels (Reincarnation).',none:'The wiki has nothing on this yet. Coming with the next update.',
+ foot:'Gunfire Planer by Dean. Unofficial fan project, not affiliated with Gunfire Reborn Studio or Duoyi Games. Images, talents, ascensions, blessings and build texts from the <a href="https://gunfirereborn.fandom.com/wiki/Gunfire_Reborn_Wiki">Gunfire Reborn Wiki</a> (texts under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). Lang Yao and Loong from the official patch notes of Dec 8, 2026, tier list by grindnstrat.com (Season 9). Updated '+D.date+'. Data outdated? Message Dean and it gets updated.',
+ stats:{Leben:'Health',Schild:'Shield',Rüstung:'Armor',Tempo:'Speed'},base:'Base game',helpT:'Quick guide',help:[['Hero','The character you play. Every hero has two abilities: E (main ability) and Q (second ability).'],['Tier','How strong the hero is right now: S = very strong, A = strong, B = okay, C = weaker.'],['Combo','The order in which you use your abilities and weapons.'],['Build','A plan for what you focus your hero on in a run, e.g. one specific ability.'],['Ascension','Upgrades you pick in the game on every level-up. They only last for that run.'],['Talent','Permanent upgrades from the main menu. They cost Soul Essence.'],['Blessing','Special hero upgrades on the higher difficulty levels.'],['Scroll','Items in the game that give extra effects. Many builds need certain scrolls.'],['DLC','Extra content you buy separately. Some heroes are only available with it.']]}};
+const t=k=>T[L][k];
+const f=(h,k)=>L==='en'&&h[k+'_en']!=null?h[k+'_en']:h[k];
 const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
-const badge=(h,c='')=>`<span class="badge ${c}" style="background:${COL[h.dlc]||'#999'}">${esc(ini(h.name))}</span>`;
-let cur=H[0],view='over';
+const ph=(src,alt,cls='')=>`<span class="ph ${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<span>${esc(ini(alt))}</span>`}</span>`;
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=document.createElement('span');s.textContent=ini(e.target.alt||'?');e.target.replaceWith(s)}},true);
+let cur=H[0],view='combo',sel=null,showHelp=true;
+try{showHelp=localStorage.getItem('gp-help')!=='0'}catch(e){}
 try{cur=H.find(h=>h.id===localStorage.getItem('gp-h'))||cur;view=localStorage.getItem('gp-v')||view}catch(e){}
-const save=()=>{try{localStorage.setItem('gp-h',cur.id);localStorage.setItem('gp-v',view)}catch(e){}};
-document.getElementById('ver').textContent='Stand '+D.date+' · '+H.length+' Helden';
-const TO=['S','A','B','C'];
-function tiers(){document.getElementById('tiers').innerHTML='<span class="pl">Tier-Liste</span>'+[...H].sort((a,b)=>TO.indexOf(a.tier)-TO.indexOf(b.tier)).map(h=>`<button class="tchip${h===cur?' on':''}" data-h="${h.id}">${badge(h)}<span class="tl ${h.tier}">${h.tier}</span>${esc(h.name)}</button>`).join('')+'<span class="why">Season 9 · Daten veraltet? Schreib Dean</span>'}
-function menu(){document.getElementById('menu').innerHTML=H.map(h=>`<button class="mi${h===cur?' on':''}" role="menuitem" data-h="${h.id}">${badge(h)}<span><b>${esc(h.name)} <span class="tl ${h.tier}">${h.tier}</span></b><small>${esc(h.role)} · ${esc(h.dlc)}</small></span></button>`).join('')}
-function over(){const h=cur;
- return `<div class="hero">${badge(h)}<div><h1>${esc(h.name)}</h1><div class="mute">${esc(h.role)} · Tier ${h.tier} · ${esc(h.dlc)} · ${esc(h.unlock)}</div><p>${esc(h.pitch)}</p></div></div>
- <div class="grid2"><div>
-  <div class="card"><div class="lab">Combo: so spielst du ihn stark</div><ol class="combo">${h.combo.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol></div>
-  <div class="card"><div class="lab">Worauf es ankommt</div><ul class="play">${h.play.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
- </div><div>
-  <div class="card"><div class="lab">Fähigkeiten</div>
-   <div class="skill"><span class="key">E</span><div><b>${esc(h.primary)}</b><div class="note">Primär-Skill</div></div></div>
-   <div class="skill"><span class="key">Q</span><div><b>${esc(h.secondary)}</b><div class="note">Sekundär-Skill</div></div></div>
-  </div>
-  ${h.stats.length?`<div class="card"><div class="lab">Grundwerte</div><div class="stats">${h.stats.map(s=>`<div class="stat"><b>${esc(s[1])}</b><small>${esc(s[0])}</small></div>`).join('')}</div></div>`:''}
-  <div class="card"><div class="lab">Empfohlener Build</div><p style="margin:0">${esc(h.b1)}</p>${h.key.length?`<div class="chips">${h.key.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div><p class="note" style="margin:8px 0 0">Diese Ascensions bei jedem Level-up bevorzugt wählen.</p>`:''}</div>
- </div></div>`}
-function tal(){const h=cur;return `<div class="card"><div class="lab">Talente von ${esc(h.name)}</div><p class="note" style="margin:0 0 10px">Talente schaltest du dauerhaft frei und kaufst sie mit Soul Essence. Vor jedem Run wählst du, welche aktiv sind. Kauf sie in dieser Reihenfolge, sobald das Level reicht.</p><div class="scroll"><table><thead><tr><th>Talent</th><th>Wirkung</th><th>Level</th><th>Kosten</th></tr></thead><tbody>${h.tal.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td><td>${esc(t[2]||'–')}</td><td>${esc(t[3]||'–')}</td></tr>`).join('')}</tbody></table></div></div>`}
-function builds(){const h=cur;if(!h.builds.length)return `<div class="card"><div class="lab">Builds</div><p style="margin:0">${esc(h.b1)}</p><p class="note">Für ${esc(h.name)} gibt es im Wiki noch keine ausgearbeiteten Builds. Sobald es welche gibt, kommen sie beim nächsten Update hier rein.</p></div>`;
- return `<p class="note">Im Run bekommst du bei jedem Level-up drei Ascensions zur Auswahl. Die grünen sind die wichtigen für den jeweiligen Build. Build-Texte aus dem Gunfire Reborn Wiki (englisch).</p>`+h.builds.map((b,i)=>`<details${i===0?' open':''}><summary>${esc(b.name)}</summary>${b.key.length?`<div class="chips">${b.key.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`:''}<p>${esc(b.text)}</p></details>`).join('')}
-function asc(){const h=cur;if(!h.asc.length)return `<div class="card"><p style="margin:0">Für ${esc(h.name)} stehen im Wiki noch keine Ascensions. Kommt beim nächsten Update.</p></div>`;
- const k=new Set(h.key);const gs=[...new Set(h.asc.map(a=>a[2]))];
- return `<p class="note">Alle Ascensions von ${esc(h.name)}. „Kern“ = wichtig für den empfohlenen Build. Texte aus dem Wiki (englisch), Werte pro Stufe mit „..“ getrennt.</p>`+gs.map((g,i)=>`<div class="card"><div class="lab">Zweig ${i+1}</div><div class="scroll"><table><tbody>${h.asc.filter(a=>a[2]===g).map(a=>`<tr class="${k.has(a[0])?'core':''}"><td style="width:30%"><b>${esc(a[0])}</b></td><td>${esc(a[1])}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
-function bl(){const h=cur;return `<div class="card"><div class="lab">Spiritual Blessings</div><p class="note" style="margin:0 0 10px">Exklusive Segen für ${esc(h.name)}, die du bei Reincarnation freischaltest.</p><div class="scroll"><table><tbody>${h.bl.map(b=>`<tr><td style="width:30%"><b>${esc(b[0])}</b></td><td>${esc(b[1])}</td></tr>`).join('')}</tbody></table></div></div>`}
+const save=()=>{try{localStorage.setItem('gp-h',cur.id);localStorage.setItem('gp-v',view);localStorage.setItem('gp-lang',L)}catch(e){}};
+const dlc=h=>h.dlc==='Grundspiel'?t('base'):'DLC '+h.dlc;
+function picker(){const TO=['S','A','B','C'];document.getElementById('pin').innerHTML=TO.map(tr=>{const hs=H.filter(h=>h.tier===tr);return hs.length?`<div class="tr"><span class="tl ${tr}">${tr}</span><div class="pks">${hs.map(h=>`<button class="pk${h===cur?' on':''}" data-h="${h.id}">${ph(h.portrait,h.name)}<b>${esc(h.name)}</b><small>${esc(f(h,'role'))}</small></button>`).join('')}</div></div>`:''}).join('')}
+function band(){const h=cur;
+ document.getElementById('band').innerHTML=`${ph(h.portrait,h.name,'big')}<div>
+  <div class="tags"><span class="tl ${h.tier}">${h.tier}</span><span class="tag">${esc(f(h,'role'))}</span><span class="tag">${esc(dlc(h))}</span><span class="tag">${esc(f(h,'unlock'))}</span>${h.stats.map(s=>`<span class="tag">${esc(T[L].stats[s[0]]||s[0])} ${esc(s[1])}</span>`).join('')}</div>
+  <h1>${esc(h.name)}</h1><p class="pitch">${esc(f(h,'pitch'))}</p>
+  <div class="sk"><div class="skc">${ph(h.si&&h.si[0],h.primary)}<span><span class="kb">E</span>${esc(h.primary)}</span></div><div class="skc">${ph(h.si&&h.si[1],h.secondary)}<span><span class="kb">Q</span>${esc(h.secondary)}</span></div></div>
+ </div><nav class="tabs" role="tablist">${['combo','build','tal','asc','bl'].map(v=>`<button class="tab" role="tab" data-v="${v}" aria-selected="${v===view}">${t(v)}</button>`).join('')}</nav>`}
+const ascIcon=n=>{const a=cur.asc.find(x=>x[0]===n);return a?a[a.length-1]:''};
+function vCombo(){return `<p class="lead">${t('comboLead')}</p><ol class="steps">${f(cur,'combo').map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`}
+function vBuild(){const h=cur;return `<p class="sub">${t('buildLead')}</p><p class="lead">${esc(f(h,'b1'))}</p>`+(h.key.length?`<p class="sub">${t('keyAsc')}</p><div class="tiles">${h.key.map(n=>`<div class="tile core">${ph(ascIcon(n),n)}<b>${esc(n)}</b></div>`).join('')}</div>`:'')+(h.builds.length>1?`<p class="sub">${t('more')}</p>`+h.builds.slice(1).map(b=>`<details><summary>${esc(b.name)}</summary>${b.key.length?`<div class="tiles" style="margin-top:10px">${b.key.map(n=>`<div class="tile">${ph(ascIcon(n),n)}<b>${esc(n)}</b></div>`).join('')}</div>`:''}<p>${esc(b.text)}</p></details>`).join(''):'')}
+function vTal(){const h=cur;return `<p class="note">${t('talLead')}</p><div class="list">${h.tal.map(r=>{const en=r.length>5?r[5]:null,img=r[4];return `<div class="row">${ph(img,r[0])}<div><b>${esc(r[0])}</b><p>${esc(L==='en'&&en?en:r[1])}</p></div><div class="meta">${r[2]&&r[2]!=='-'?t('lvl')+' '+esc(r[2])+'<br>':''}${r[3]?t('cost')+' '+esc(r[3]):''}</div></div>`}).join('')}</div>`}
+function vAsc(){const h=cur;if(!h.asc.length)return `<p class="lead">${t('none')}</p>`;const k=new Set(h.key);const gs=[...new Set(h.asc.map(a=>a[2]))];
+ return `<p class="note">${t('ascLead')} <span class="legend"></span>${t('core')}</p>`+gs.map((g,i)=>`<p class="sub">${t('branch')} ${i+1}</p><div class="tiles">${h.asc.filter(a=>a[2]===g).map(a=>`<button class="tile${k.has(a[0])?' core':''}${sel===a[0]?' on':''}" data-a="${esc(a[0])}">${ph(a[a.length-1],a[0])}<b>${esc(a[0])}</b></button>`).join('')}</div>`).join('')+`<div class="detail${sel?' on':''}" id="det">${sel?(()=>{const a=h.asc.find(x=>x[0]===sel);return a?`<b>${esc(a[0])}</b><p>${esc(a[1])}</p>`:''})():''}</div>`}
+function vBl(){const h=cur;return `<p class="note">${t('blLead')}</p><div class="list">${h.bl.map(r=>{const img=r[3]||'',en=r[4]||null;return `<div class="row">${ph(img,r[0])}<div><b>${esc(r[0])}</b><p>${esc(L==='en'&&en?en:r[1])}</p></div><div class="meta">${/^\d+$/.test(r[2]||'')?t('cost')+' '+esc(r[2]):''}</div></div>`}).join('')}</div>`}
 function render(){
- document.getElementById('cur').innerHTML=`${badge(cur)}<div><b>${esc(cur.name)}</b><small>${esc(cur.role)}</small></div>`;
- document.querySelector('#cur .badge').style.cssText+=';width:40px;height:40px';
- tiers();menu();
- document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
- document.getElementById('v-'+view).innerHTML={over,tal,builds,asc,bl}[view]();
-}
-const pick=document.getElementById('pick'),mn=document.getElementById('menu');
-pick.onclick=e=>{e.stopPropagation();const o=!mn.classList.contains('on');mn.classList.toggle('on',o);pick.setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))mn.classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')mn.classList.remove('on')});
-const sel=e=>{const x=e.target.closest('[data-h]');if(!x)return;cur=H.find(h=>h.id===x.dataset.h);mn.classList.remove('on');save();render();scrollTo({top:0})};
-mn.onclick=sel;document.getElementById('tiers').onclick=sel;
-document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;view=t.dataset.v;save();render()};
+ document.documentElement.lang=L;document.getElementById('lang').textContent=L==='de'?'EN':'DE';
+ document.getElementById('pick').textContent=t('heroes')+' ▾';
+ band();picker();
+ document.getElementById('main').innerHTML={combo:vCombo,build:vBuild,tal:vTal,asc:vAsc,bl:vBl}[view]();
+ document.getElementById('foot').innerHTML=t('foot');
+ document.getElementById('helpbox').innerHTML=showHelp?`<section class="help"><div class="in"><h2>${t('helpT')}</h2><dl>${t('help').map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div></section>`:'';document.getElementById('help').setAttribute('aria-expanded',showHelp);
+ save()}
+const pk=document.getElementById('picker'),pb=document.getElementById('pick');
+const close=()=>{pk.classList.remove('on');pb.setAttribute('aria-expanded','false')};
+pb.onclick=()=>{const o=!pk.classList.contains('on');pk.classList.toggle('on',o);pb.setAttribute('aria-expanded',o)};
+pk.onclick=e=>{const b=e.target.closest('[data-h]');if(!b){close();return}cur=H.find(h=>h.id===b.dataset.h);sel=null;close();render();scrollTo({top:0})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.getElementById('help').onclick=()=>{showHelp=!showHelp;try{localStorage.setItem('gp-help',showHelp?'1':'0')}catch(e){}render()};
+document.getElementById('lang').onclick=()=>{L=L==='de'?'en':'de';render()};
+document.getElementById('band').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;view=b.dataset.v;sel=null;render()};
+document.getElementById('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;sel=sel===b.dataset.a?null:b.dataset.a;render()};
 render();
 }
 </script>
