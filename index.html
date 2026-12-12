@@ -124,10 +124,11 @@ footer a{color:var(--gold2)}
 <div id="helpbox"></div>
 <footer id="foot"></footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=1797114270"></script>
 <script>
 {
 const D=window.GR,H=D.heroes;
+if(!H[0].modes){try{if(!sessionStorage.getItem('gp-rl')){sessionStorage.setItem('gp-rl','1');location.reload()}}catch(e){}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='de';try{L=localStorage.getItem('gp-lang')||'de'}catch(e){}
 const T={de:{heroes:'Helden',combo:'Combo',build:'Build',tal:'Talente',asc:'Ascensions',bl:'Blessings',scroll:'Schriftrollen',playAs:'Spielweise:',mWeapon:'Waffen',mSkill:'Fähigkeiten',noMode:'Für diese Spielweise gibt es im Wiki keinen eigenen Build. Die Empfehlungen unten passen trotzdem.',setsT:'Schriftrollen-Sets (2/3/4 Rollen)',setsLead:'Sets gibt es in Season 4 (Star Link): Vor dem Run wählst du ein Set-Paket. Hast du genug der aufgelisteten Schriftrollen, wird der Bonus aktiv. „(3 scrolls)“ heißt: 3 davon reichen.',heroSets:'Sets nur für',coreSet:'Passendes Set-Paket',needAsc:'Braucht die Ascension',season:'Season-Buffs',scrollLead:'Diese Schriftrollen (Occult Scrolls) zuerst mitnehmen, wenn du sie findest oder im Shop siehst. Später sammelst du eh fast alle.',scrollGuess:'Für diesen Helden gibt es im Wiki noch keine Builds. Das hier sind die besten Schriftrollen für Helden mit derselben Spielweise.',seasonLead:'Wähle oben die Season, die du spielst. Vor jedem Run kannst du im Spiel die Season auswählen.',bestFor:'Am besten für',seasonAll:'Alles aus dieser Season (aus dem Wiki)',seasonNone:'Zu dieser Season gibt es im Wiki noch keine Liste. Hier nur die Empfehlung.',notYet:'Den Helden gab es in dieser Season noch nicht, deshalb gibt es keine eigenen Buffs. Nimm die allgemeinen Sachen unten.',current:'aktuell',rar:{Normal:'Normal',Rare:'Selten',Legendary:'Legendär',Cursed:'Verflucht',Special:'Besonders'},tier:'Tier',
