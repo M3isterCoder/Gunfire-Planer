@@ -97,6 +97,14 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 details summary{cursor:pointer;font-weight:700;color:var(--gold2)}
 details p{margin:10px 0 0;font-size:15px;color:#d3cdc0}
 .help{max-width:1100px;margin:30px auto 0;padding:0 18px}.help .in{background:#171b21;border:1px solid var(--gold);border-radius:14px;padding:16px 20px}.help h2{font-size:18px;color:var(--gold2);margin-bottom:10px}.help dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}.help dt{font-weight:700;color:var(--gold2)}.help dd{margin:0}@media(max-width:600px){.help dl{grid-template-columns:1fr}.help dd{margin-bottom:6px}}
+.chipsS{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sch{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-weight:700}
+.sch.on{background:var(--gold);color:#120c03;border-color:var(--gold)}
+.seahead{background:linear-gradient(90deg,#221c10,var(--card));border:1px solid #3a3220;border-radius:14px;padding:16px 20px;margin-bottom:6px}
+.seahead h2{font-size:24px;color:var(--gold2);margin-bottom:6px}.seahead p{margin:0;max-width:75ch}
+.row.best{border-color:var(--jade)}
+.rar{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:#2b3038}
+.rar.Rare{background:#2d5f9e}.rar.Legendary{background:#b8862b;color:#120c03}.rar.Cursed{background:#7a2f3a}
 .note{font-size:13.5px;color:var(--mute);margin:0 0 14px}
 .legend{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--jade);vertical-align:-1px;margin:0 4px 0 2px}
 footer{max-width:1100px;margin:30px auto;padding:0 18px;color:var(--mute);font-size:13px;line-height:1.5}
@@ -113,14 +121,14 @@ footer a{color:var(--gold2)}
 const D=window.GR,H=D.heroes;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='de';try{L=localStorage.getItem('gp-lang')||'de'}catch(e){}
-const T={de:{heroes:'Helden',combo:'Combo',build:'Build',tal:'Talente',asc:'Ascensions',bl:'Blessings',tier:'Tier',
+const T={de:{heroes:'Helden',combo:'Combo',build:'Build',tal:'Talente',asc:'Ascensions',bl:'Blessings',scroll:'Schriftrollen',season:'Season-Buffs',scrollLead:'Diese Schriftrollen (Occult Scrolls) zuerst mitnehmen, wenn du sie findest oder im Shop siehst. Später sammelst du eh fast alle.',scrollGuess:'Für diesen Helden gibt es im Wiki noch keine Builds. Das hier sind die besten Schriftrollen für Helden mit derselben Spielweise.',seasonLead:'Wähle oben die Season, die du spielst. Vor jedem Run kannst du im Spiel die Season auswählen.',bestFor:'Am besten für',seasonAll:'Alles aus dieser Season (aus dem Wiki)',seasonNone:'Zu dieser Season gibt es im Wiki noch keine Liste. Hier nur die Empfehlung.',notYet:'Den Helden gab es in dieser Season noch nicht, deshalb gibt es keine eigenen Buffs. Nimm die allgemeinen Sachen unten.',current:'aktuell',rar:{Normal:'Normal',Rare:'Selten',Legendary:'Legendär',Cursed:'Verflucht',Special:'Besonders'},tier:'Tier',
  comboLead:'Mach diese Schritte nacheinander, dann spielst du den Helden richtig stark:',buildLead:'Empfohlener Build',keyAsc:'Wenn eine davon beim Level-up angeboten wird: nimm sie',more:'Weitere Builds aus dem Wiki (englisch)',
  talLead:'Talente sind dauerhafte Verbesserungen. Du kaufst sie im Hauptmenü mit Soul Essence und behältst sie für immer. Kauf sie von oben nach unten.',lvl:'Level',cost:'Kosten',
  ascLead:'Bei jedem Level-up im Spiel darfst du eine von drei Ascensions wählen. Grün umrandet = gute Wahl für den empfohlenen Build. Tippe eine an, um zu sehen, was sie macht (Text aus dem Wiki, englisch).',core:'wichtig für den Build',branch:'Zweig',
  blLead:'Blessings sind besondere Verstärkungen nur für diesen Helden. Du bekommst sie erst auf den höheren Schwierigkeitsstufen (Reincarnation).',none:'Dazu gibt es im Wiki noch nichts. Kommt beim nächsten Update.',
  foot:'Gunfire Planer von Dean. Inoffizielles Fanprojekt, nicht verbunden mit Gunfire Reborn Studio oder Duoyi Games. Bilder sowie Talente, Ascensions, Blessings und Build-Texte aus dem <a href="https://gunfirereborn.fandom.com/wiki/Gunfire_Reborn_Wiki">Gunfire Reborn Wiki</a> (Texte unter <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). Lang Yao und Loong nach den offiziellen Patch Notes vom 8.12.2026, Tier-Liste nach grindnstrat.com (Season 9). Stand '+D.date+'. Daten veraltet? Schreib Dean, dann wird aktualisiert.',
  stats:{Leben:'Leben',Schild:'Schild',Rüstung:'Rüstung',Tempo:'Tempo'},base:'Grundspiel',helpT:'Kurz erklärt',help:[['Held','Die Figur, die du spielst. Jeder Held hat zwei Fähigkeiten: E (Hauptfähigkeit) und Q (zweite Fähigkeit).'],['Tier','Wie stark der Held gerade ist: S = sehr stark, A = stark, B = okay, C = schwächer.'],['Combo','Die Reihenfolge, in der du die Fähigkeiten und Waffen benutzt.'],['Build','Ein Plan, worauf du deinen Helden im Spiel ausrichtest, z. B. auf eine bestimmte Fähigkeit.'],['Ascension','Verbesserungen, die du im Spiel bei jedem Level-up auswählst. Sie gelten nur für diesen Durchgang.'],['Talent','Dauerhafte Verbesserungen aus dem Hauptmenü. Kosten Soul Essence.'],['Blessing','Besondere Helden-Verstärkungen auf den höheren Schwierigkeitsstufen.'],['Scroll','Gegenstände im Spiel, die zusätzliche Effekte geben. Viele Builds brauchen bestimmte Scrolls.'],['DLC','Zusatzinhalt, den man extra kauft. Manche Helden gibt es nur damit.']]},
- en:{heroes:'Heroes',combo:'Combo',build:'Build',tal:'Talents',asc:'Ascensions',bl:'Blessings',tier:'Tier',
+ en:{heroes:'Heroes',combo:'Combo',build:'Build',tal:'Talents',asc:'Ascensions',bl:'Blessings',scroll:'Scrolls',season:'Season buffs',scrollLead:'Take these scrolls (Occult Scrolls) first when you find them or see them in a shop. Later you collect almost all of them anyway.',scrollGuess:'The wiki has no builds for this hero yet. These are the best scrolls for heroes with the same playstyle.',seasonLead:'Pick the season you play above. Before every run you can choose the season in the game.',bestFor:'Best for',seasonAll:'Everything in this season (from the wiki)',seasonNone:'The wiki has no list for this season yet. Only the recommendation here.',notYet:'This hero did not exist in that season yet, so there are no own buffs. Use the general things below.',current:'current',rar:{Normal:'Normal',Rare:'Rare',Legendary:'Legendary',Cursed:'Cursed',Special:'Special'},tier:'Tier',
  comboLead:'Do these steps one after another and you will play this hero really well:',buildLead:'Recommended build',keyAsc:'If one of these is offered on level-up: take it',more:'More builds from the wiki',
  talLead:'Talents are permanent upgrades. You buy them in the main menu with Soul Essence and keep them forever. Buy them from top to bottom.',lvl:'Level',cost:'Cost',
  ascLead:'On every level-up in the game you pick one of three ascensions. Green border = good pick for the recommended build. Tap one to see what it does (text from the wiki).',core:'key for the build',branch:'Branch',
@@ -143,7 +151,7 @@ function band(){const h=cur;
   <div class="tags"><span class="tl ${h.tier}">${h.tier}</span><span class="tag">${esc(f(h,'role'))}</span><span class="tag">${esc(dlc(h))}</span><span class="tag">${esc(f(h,'unlock'))}</span>${h.stats.map(s=>`<span class="tag">${esc(T[L].stats[s[0]]||s[0])} ${esc(s[1])}</span>`).join('')}</div>
   <h1>${esc(h.name)}</h1><p class="pitch">${esc(f(h,'pitch'))}</p>
   <div class="sk"><div class="skc">${ph(h.si&&h.si[0],h.primary)}<span><span class="kb">E</span>${esc(h.primary)}</span></div><div class="skc">${ph(h.si&&h.si[1],h.secondary)}<span><span class="kb">Q</span>${esc(h.secondary)}</span></div></div>
- </div><nav class="tabs" role="tablist">${['combo','build','tal','asc','bl'].map(v=>`<button class="tab" role="tab" data-v="${v}" aria-selected="${v===view}">${t(v)}</button>`).join('')}</nav>`}
+ </div><nav class="tabs" role="tablist">${['combo','build','tal','asc','scroll','season','bl'].map(v=>`<button class="tab" role="tab" data-v="${v}" aria-selected="${v===view}">${t(v)}</button>`).join('')}</nav>`}
 const ascIcon=n=>{const a=cur.asc.find(x=>x[0]===n);return a?a[a.length-1]:''};
 function stepIcons(s){const h=cur,o=[];if(s.includes(h.primary))o.push([h.si&&h.si[0],h.primary,'E']);if(s.includes(h.secondary))o.push([h.si&&h.si[1],h.secondary,'Q']);h.asc.forEach(a=>{if(a[0]&&s.includes(a[0]))o.push([a[a.length-1],a[0],''])});return o}
 function vCombo(){return `<p class="lead">${t('comboLead')}</p><ol class="steps">${f(cur,'combo').map((s,i)=>{const ic=stepIcons(f(cur,'combo')===cur.combo_en?cur.combo[i]:s).concat(stepIcons(s)).filter((x,j,a)=>a.findIndex(y=>y[1]===x[1])===j);return `<li><span class="st">${esc(s)}</span>${ic.length?`<span class="sic">${ic.map(x=>`<span class="sicx">${ph(x[0],x[1])}${x[2]?`<span class="kb">${x[2]}</span>`:''}</span>`).join('')}</span>`:''}</li>`}).join('')}</ol>`}
@@ -152,11 +160,19 @@ function vTal(){const h=cur;return `<p class="note">${t('talLead')}</p><div clas
 function vAsc(){const h=cur;if(!h.asc.length)return `<p class="lead">${t('none')}</p>`;const k=new Set(h.key);const gs=[...new Set(h.asc.map(a=>a[2]))];
  return `<p class="note">${t('ascLead')} <span class="legend"></span>${t('core')}</p>`+gs.map((g,i)=>`<p class="sub">${t('branch')} ${i+1}</p><div class="tiles">${h.asc.filter(a=>a[2]===g).map(a=>`<button class="tile${k.has(a[0])?' core':''}${sel===a[0]?' on':''}" data-a="${esc(a[0])}">${ph(a[a.length-1],a[0])}<b>${esc(a[0])}</b></button>`).join('')}</div>`).join('')+`<div class="detail${sel?' on':''}" id="det">${sel?(()=>{const a=h.asc.find(x=>x[0]===sel);return a?`<b>${esc(a[0])}</b><p>${esc(a[1])}</p>`:''})():''}</div>`}
 function vBl(){const h=cur;return `<p class="note">${t('blLead')}</p><div class="list">${h.bl.map(r=>{const img=r[3]||'',en=r[4]||null;return `<div class="row">${ph(img,r[0])}<div><b>${esc(r[0])}</b><p>${esc(L==='en'&&en?en:r[1])}</p></div><div class="meta">${/^\d+$/.test(r[2]||'')?t('cost')+' '+esc(r[2]):''}</div></div>`}).join('')}</div>`}
+let sea=9;try{sea=+(localStorage.getItem('gp-s')||9)}catch(e){}
+function vScroll(){const h=cur;return `<p class="note">${t('scrollLead')}</p>${h.scrollsGuess?`<p class="note">${t('scrollGuess')}</p>`:''}<div class="list">${h.scrolls.map(r=>`<div class="row">${ph(r[2],r[0])}<div><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div><div class="meta"><span class="rar ${esc(r[3])}">${esc(T[L].rar[r[3]]||r[3])}</span></div></div>`).join('')}</div>`}
+function vSeason(){const h=cur,S=D.seasons,se=S.find(x=>x.n===sea)||S[S.length-1],b=h.seasons[se.n-1];
+ return `<p class="note">${t('seasonLead')}</p><div class="chipsS">${S.map(x=>`<button class="sch${x.n===se.n?' on':''}" data-s="${x.n}">S${x.n}${x.n===S.length?' · '+t('current'):''}</button>`).join('')}</div>
+ <div class="seahead"><h2>Season ${se.n}: ${esc(se.name)}</h2><p>${esc(L==='en'?se.en:se.de)}</p></div>
+ <p class="sub">${t('bestFor')} ${esc(h.name)}: ${esc(b[0].replace('Kern:','Core:').replace('Helden-Links',L==='en'?'hero links':'Helden-Links').replace('Talismane',L==='en'?'Talismans':'Talismane').replace('Fokus',L==='en'?'Focus':'Fokus'))}</p>
+ ${b[1].length?`<div class="list">${b[1].map(x=>`<div class="row best">${x[2]?ph(x[2],x[0]):''}<div><b>${esc(se.n>6&&L==='en'?x[1]:x[0])}</b><p>${esc(se.n>6?'':x[1])}</p></div></div>`).join('')}</div>`:`<p class="lead">${t('notYet')}</p>`}
+ ${se.groups.length?`<p class="sub">${t('seasonAll')}</p>`+se.groups.map(g=>`<details><summary>${esc(g[0])} (${g[1].length})</summary><div class="list" style="margin-top:10px">${g[1].map(x=>`<div class="row">${ph(x[2],x[0])}<div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></div>`).join('')}</div></details>`).join(''):`<p class="note">${t('seasonNone')}</p>`}`}
 function render(){
  document.documentElement.lang=L;document.getElementById('lang').textContent=L==='de'?'EN':'DE';
  document.getElementById('pick').textContent=t('heroes')+' ▾';
  band();picker();
- document.getElementById('main').innerHTML={combo:vCombo,build:vBuild,tal:vTal,asc:vAsc,bl:vBl}[view]();
+ document.getElementById('main').innerHTML={combo:vCombo,build:vBuild,tal:vTal,asc:vAsc,bl:vBl,scroll:vScroll,season:vSeason}[view]();
  document.getElementById('foot').innerHTML=t('foot');
  document.getElementById('helpbox').innerHTML=showHelp?`<section class="help"><div class="in"><h2>${t('helpT')}</h2><dl>${t('help').map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div></section>`:'';document.getElementById('help').setAttribute('aria-expanded',showHelp);
  save()}
@@ -168,7 +184,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.getElementById('help').onclick=()=>{showHelp=!showHelp;try{localStorage.setItem('gp-help',showHelp?'1':'0')}catch(e){}render()};
 document.getElementById('lang').onclick=()=>{L=L==='de'?'en':'de';render()};
 document.getElementById('band').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;view=b.dataset.v;sel=null;render()};
-document.getElementById('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;sel=sel===b.dataset.a?null:b.dataset.a;render()};
+document.getElementById('main').onclick=e=>{const sc=e.target.closest('[data-s]');if(sc){sea=+sc.dataset.s;try{localStorage.setItem('gp-s',sea)}catch(x){}render();return}const b=e.target.closest('[data-a]');if(!b)return;sel=sel===b.dataset.a?null:b.dataset.a;render()};
 render();
 }
 </script>
